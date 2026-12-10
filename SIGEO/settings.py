@@ -134,9 +134,12 @@ STATICFILES_DIRS = [
 ]
 AUTH_USER_MODEL = 'SIGEO.Usuario'
 
-# Configuração de E-mail (Modo de Produção - SMTP Gmail)
 # Configuração de E-mail (Lendo seguro do ambiente)
-EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+if os.getenv('BREVO_API_KEY'):
+    EMAIL_BACKEND = 'SIGEO.email_backend.BrevoEmailBackend'
+else:
+    EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+
 EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
